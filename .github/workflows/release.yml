@@ -1,0 +1,33 @@
+# Push a tag such as v0.7.0 to build the installer into a draft release. Nothing is public until you publish the draft.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Check that the tag matches package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - run: node test/e2e.js release/win-unpacked/StepShell.exe
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          sha256sum StepShell-Setup-*.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" StepShell-Setup-*.exe SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
