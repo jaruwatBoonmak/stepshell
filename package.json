@@ -60,5 +60,10 @@
   "license": "MIT",
   "engines": {
     "node": ">=26"
+  },
+  "overrides": {
+    "tar": "^8.1.12",
+    "minimatch@9": "^11.0.22",
+    "minimatch@10": "^11.0.22"
   }
 }
