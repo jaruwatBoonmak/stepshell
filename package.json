@@ -1,7 +1,7 @@
 {
   "name": "stepshell",
   "productName": "StepShell",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "SSH client with step-by-step runbooks",
   "author": "StepShell",
   "private": true,
