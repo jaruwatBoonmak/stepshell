@@ -59,8 +59,9 @@ export class Dock {
     Object.assign(this.sizes, change);
     this.sizes.split = limit(this.sizes.split, 0.15, 0.85);
     this.el.style.setProperty('--dock-width', `${this.sizes[this.#widthName()]}px`);
-    this.files.style.flexGrow = this.sizes.split;
-    this.task.style.flexGrow = 1 - this.sizes.split;
+    // Alone, a panel fills the dock: flex-grow below 1 would leave the rest empty.
+    this.files.style.flexGrow = this.both ? this.sizes.split : 1;
+    this.task.style.flexGrow = this.both ? 1 - this.sizes.split : 1;
     localStorage.setItem('dock', JSON.stringify(this.sizes));
   }
 

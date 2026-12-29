@@ -269,6 +269,8 @@ fs.mkdirSync(out, { recursive: true });
     await page.getByRole('button', { name: 'วางสองแผงบนล่าง' }).click();
     await page.keyboard.press('Control+Shift+F');
     assert.ok(!(await files.isVisible()) && await task.isVisible());
+    const [dockBox, alone] = [await page.locator('#dock').boundingBox(), await task.boundingBox()];
+    assert.ok(Math.abs(dockBox.height - alone.height) < 2, `a lone panel fills the dock: ${alone.height} of ${dockBox.height}`);
     await page.getByRole('button', { name: 'แผงงาน (Ctrl+Shift+G)' }).click();
     assert.ok(!(await page.locator('#dock').isVisible()));
     await page.keyboard.press('Control+Shift+G');

@@ -4,7 +4,7 @@ An SSH client for Windows with **step-by-step runbooks**: turn the commands you 
 
 [ภาษาไทย](README.th.md)
 
-![A terminal with server files and a runbook open beside it](docs/main.png)
+![Following a four-step deployment: each step runs in the terminal and is ticked off](docs/task.gif)
 
 > **Beta.** StepShell is new and has mostly been tested against a simulated SSH server. Please [report](../../issues) anything odd you see on a real one.
 
@@ -17,6 +17,10 @@ An SSH client for Windows with **step-by-step runbooks**: turn the commands you 
 - **Sign-in:** password, private key (OpenSSH, or PuTTY `.ppk` version 2), Windows SSH agent, and two-factor prompts
 - **Local only:** no account, no cloud, no telemetry. Passwords are encrypted by Windows
 - **Languages:** English and Thai
+
+Files and a runbook can stay open beside the terminal:
+
+![A terminal with server files and a runbook open beside it](docs/main.png)
 
 An exported runbook opens in any browser:
 
